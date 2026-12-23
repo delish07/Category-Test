@@ -1,0 +1,89 @@
+body {
+  font-family: 'Open Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: #4a5260;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom circle button styling for exact pixel dimensions and smooth transitions */
+.likert-circle {
+  border-width: 2.5px;
+  border-style: solid;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 160ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.likert-circle:focus-visible {
+  box-shadow: 0 0 0 3px rgba(51, 164, 116, 0.3);
+}
+
+.likert-circle:hover {
+  transform: scale(1.06);
+}
+
+.likert-circle:active {
+  transform: scale(0.95);
+}
+
+/* Color variants */
+.circle-agree {
+  border-color: #33a474;
+  background-color: transparent;
+}
+.circle-agree:hover:not(.is-selected) {
+  background-color: rgba(51, 164, 116, 0.14);
+}
+.circle-agree.is-selected {
+  background-color: #33a474;
+}
+
+.circle-neutral {
+  border-color: #9b9faa;
+  background-color: transparent;
+}
+.circle-neutral:hover:not(.is-selected) {
+  background-color: rgba(155, 159, 170, 0.18);
+}
+.circle-neutral.is-selected {
+  background-color: #9b9faa;
+}
+
+.circle-disagree {
+  border-color: #6b3f57;
+  background-color: transparent;
+}
+.circle-disagree:hover:not(.is-selected) {
+  background-color: rgba(107, 63, 87, 0.14);
+}
+.circle-disagree.is-selected {
+  background-color: #6b3f57;
+}
+
+/* Desktop exact sizes */
+.size-lg { width: 56px; height: 56px; }
+.size-md { width: 44px; height: 44px; }
+.size-sm { width: 34px; height: 34px; }
+.size-xs { width: 28px; height: 28px; }
+
+/* Responsive scaling for narrow mobile viewports */
+@media (max-width: 540px) {
+  .size-lg { width: 44px; height: 44px; }
+  .size-md { width: 36px; height: 36px; }
+  .size-sm { width: 28px; height: 28px; }
+  .size-xs { width: 24px; height: 24px; }
+}
+
+/* Subtle pop-in animation for checkmark */
+@keyframes checkPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.check-icon {
+  animation: checkPop 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
