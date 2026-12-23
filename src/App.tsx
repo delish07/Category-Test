@@ -331,34 +331,26 @@ function App() {
                   </div>
 
                   <div className="space-y-3.5">
-                    {rows.map((row) => (
-                      <div key={row.name}>
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span
-                            className={`text-sm ${
-                              row.score > 0
-                                ? 'font-semibold text-[#1e293b]'
-                                : 'text-slate-500'
-                            }`}
-                          >
-                            {row.name}
-                          </span>
-                          <span
-                            className={`text-xs font-bold whitespace-nowrap ${
-                              row.score > 0 ? 'text-[#1f7a53]' : 'text-slate-400'
-                            }`}
-                          >
-                            {row.percentage}%
-                          </span>
+                    {rows
+                      .filter((row) => row.score > 0)
+                      .map((row) => (
+                        <div key={row.name}>
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="text-sm font-semibold text-[#1e293b]">
+                              {row.name}
+                            </span>
+                            <span className="text-xs font-bold whitespace-nowrap text-[#1f7a53]">
+                              {row.percentage}%
+                            </span>
+                          </div>
+                          <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                            <div
+                              className="bg-[#33a474] h-1.5 rounded-full transition-all duration-500"
+                              style={{ width: `${row.percentage}%` }}
+                            />
+                          </div>
                         </div>
-                        <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                          <div
-                            className="bg-[#33a474] h-1.5 rounded-full transition-all duration-500"
-                            style={{ width: `${row.percentage}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
+                      ))}
                   </div>
                 </section>
               );
