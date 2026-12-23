@@ -75,6 +75,29 @@ function App() {
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
 
+  const handleSubmit = async (submittedAnswers: AnswerMap) => {
+    const answerValues = Object.values(submittedAnswers);
+    try {
+      const response = await fetch(import.meta.env.VITE_SHEET_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          name: 'User 1',
+          q1: answerValues[0],
+          q2: answerValues[1],
+          q3: answerValues[2],
+        }),
+      });
+
+      const result = await response.json();
+      console.log('Saved to sheet:', result);
+    } catch (error) {
+      console.error('Failed to save:', error);
+    }
+  };
+
   const currentCategory = CATEGORIES[currentCategoryIndex];
   const answeredInCurrent = currentCategory.questions.filter(
     (q) => answers[q.id] !== null
@@ -102,6 +125,7 @@ function App() {
       setCurrentCategoryIndex((idx) => idx + 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
+      void handleSubmit(answers);
       setIsFinished(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
