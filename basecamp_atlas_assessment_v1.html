@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaseCamp Atlas | Career Discovery Assessment</title>
+<style>
+:root{--teal:#167d78;--teal-dark:#105c59;--yellow:#f5c84c;--ink:#203033;--muted:#667579;--line:#dce6e4;--bg:#f4f8f7;--white:#fff;--soft:#eaf4f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+header{background:var(--white);border-bottom:4px solid var(--yellow);padding:18px 22px}
+.header-inner{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.3px;color:var(--teal-dark)}
+.brand span{display:block;font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.pill{background:var(--soft);color:var(--teal-dark);border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
+main{max-width:850px;margin:34px auto;padding:0 16px 50px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 8px 28px rgba(25,60,58,.05)}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;color:var(--teal-dark)}
+h2{font-size:23px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 8px}
+p{color:var(--muted)}
+.intro{max-width:650px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+label.field{display:block;font-size:13px;font-weight:700;color:#405154}
+input,select{width:100%;margin-top:6px;padding:12px;border:1px solid #cbd9d6;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+.progress-wrap{margin:22px 0 26px}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.progress{height:8px;background:#e6eeec;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;background:var(--teal);width:0;transition:width .2s}
+.steps{display:flex;gap:7px;margin:0 0 24px}
+.step{height:5px;flex:1;border-radius:8px;background:#e4ecea}
+.step.done{background:var(--teal)}
+.question{padding:18px 0;border-top:1px solid var(--line)}
+.question:first-of-type{border-top:0}
+.q-title{font-weight:700;margin-bottom:12px}
+.options{display:grid;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;transition:.15s}
+.option:hover{border-color:var(--teal);background:#f7fbfa}
+.option:has(input:checked){border-color:var(--teal);background:var(--soft)}
+.option input{width:auto;margin:3px 0 0;accent-color:var(--teal)}
+.option span{font-size:14px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+button{border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--teal);color:#fff}
+.primary:hover{background:var(--teal-dark)}
+.secondary{background:#edf2f1;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.error{color:#b42318;font-size:13px;font-weight:700;margin-top:12px;display:none}
+.hidden{display:none!important}
+.report-head{background:var(--teal-dark);color:white;padding:24px;border-radius:14px;margin-bottom:22px}
+.report-head p{color:#d7e9e6;margin:6px 0 0}
+.result-row{margin:15px 0}
+.result-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:6px}
+.track{height:11px;background:#e9efee;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:20px}
+.rank{font-size:12px;color:var(--muted);font-weight:700}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.summary-box{background:#f6faf9;border:1px solid var(--line);padding:15px;border-radius:12px}
+.summary-box strong{display:block;color:var(--teal-dark);font-size:17px}
+.tag{display:inline-block;background:#edf5f3;color:var(--teal-dark);border-radius:20px;padding:5px 9px;margin:4px 4px 0 0;font-size:12px;font-weight:700}
+.note{font-size:12px;color:var(--muted);background:#fff9e8;border-left:3px solid var(--yellow);padding:12px;margin-top:18px}
+footer{text-align:center;color:#81908e;font-size:12px;margin-top:20px}
+@media(max-width:600px){.card{padding:20px 16px}.field-grid,.summary-grid{grid-template-columns:1fr}.header-inner{align-items:flex-start;flex-direction:column}h1{font-size:25px}.actions button{flex:1}}
+@media print{body{background:#fff}.no-print,header{display:none!important}main{margin:0;max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0}.report-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <div class="brand">BASECAMP ATLAS <span>CAREER DISCOVERY ASSESSMENT</span></div>
+  <div class="pill">Student Assessment · Version 1.0</div>
+ </div>
+</header>
+<main>
+<section id="welcome" class="card">
+ <h1>Discover your direction.</h1>
+ <p class="intro">Answer the questions based on what feels most like you. There are no “good” or “bad” profiles. Your responses will help create an exploratory career-interest report.</p>
+ <div class="field-grid">
+  <label class="field">Student name<input id="studentName" placeholder="Enter your full name" autocomplete="name"></label>
+  <label class="field">Class
+   <select id="studentClass"><option value="">Select class</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Other</option></select>
+  </label>
+  <label class="field">School / College<input id="school" placeholder="Enter institution name"></label>
+  <label class="field">Assessment date<input id="assessmentDate" type="date"></label>
+ </div>
+ <button class="primary" id="startBtn">Start assessment →</button>
+ <div class="note">Estimated time: 15–25 minutes. Please answer independently. This initial version is an exploratory guidance tool, not a validated psychological or aptitude test.</div>
+</section>
+
+<section id="test" class="card hidden">
+ <div class="progress-wrap">
+  <div class="progress-meta"><span id="categoryCounter">Category 1 of 5</span><span id="progressPercent">0% complete</span></div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+ </div>
+ <div class="steps" id="steps"></div>
+ <div id="categoryContent"></div>
+ <div class="error" id="errorMsg">Please answer all five questions before continuing.</div>
+ <div class="actions">
+  <button class="secondary" id="prevBtn">← Previous</button>
+  <button class="primary" id="nextBtn">Next category →</button>
+ </div>
+</section>
+
+<section id="report" class="card hidden">
+ <div class="report-head">
+  <div style="font-size:12px;letter-spacing:1.5px;font-weight:700">BASECAMP ATLAS</div>
+  <h1 style="color:white;margin-top:7px">Career Discovery Report</h1>
+  <p id="studentMeta"></p>
+ </div>
+ <h2>Your stream alignment</h2>
+ <p>These scores show how your answers aligned with the seven BaseCamp Atlas interest streams. They are prompts for further exploration, not a final decision about your future.</p>
+ <div id="streamResults"></div>
+ <div class="summary-grid">
+  <div class="summary-box"><span class="rank">PRIMARY STREAM MATCH</span><strong id="primaryStream"></strong><small id="primaryCode"></small></div>
+  <div class="summary-box"><span class="rank">SECONDARY STREAM MATCH</span><strong id="secondaryStream"></strong><small id="secondaryCode"></small></div>
+ </div>
+ <h3>Assessment dimension snapshot</h3>
+ <div id="dimensionResults"></div>
+ <h3 style="margin-top:22px">Suggested next steps</h3>
+ <ul>
+  <li>Explore courses and careers within your top two streams.</li>
+  <li>Compare course eligibility with your current and planned Class 11–12 subjects.</li>
+  <li>Speak with a career counsellor, teachers and professionals in fields you are considering.</li>
+  <li>Use academic performance, practical experiences and your own preferences alongside this report.</li>
+ </ul>
+ <div class="note">Scoring note: stream scores are heuristic matches based on the answer-to-stream weights coded in this prototype. They are not psychometric scores, measures of intelligence, or validated predictions of career success. Pilot and review the questions and mapping with qualified counsellors before using this with students.</div>
+ <div class="actions no-print">
+  <button class="secondary" id="restartBtn">Start a new assessment</button>
+  <button class="primary" id="printBtn">Print / Save report</button>
+ </div>
+</section>
+<footer>BaseCamp Atlas · Everyone has a unique path. Our job is to help you find yours.</footer>
+</main>
+<script>
+const streams = [
+ {id:"INT01",name:"Business & Entrepreneurship",examples:"Business, startups, management"},
+ {id:"INT02",name:"Finance & Economics",examples:"Banking, accounting, economics"},
+ {id:"INT03",name:"Technology & Engineering",examples:"IT, engineering, robotics"},
+ {id:"INT04",name:"Science & Research",examples:"Physics, chemistry, biology"},
+ {id:"INT05",name:"Healthcare & Life Sciences",examples:"Medicine, psychology, fitness"},
+ {id:"INT06",name:"Creative Arts & Design, Media & Communication",examples:"Graphic design, fashion, architecture, journalism, content, filmmaking", mapping: "business"},
+ {id:"INT07",name:"Education, Law & Public Services",examples:"Law, civil services, defence, teaching, counselling"}
+];
+// Each option contains stream weights. These are initial design assumptions and should be reviewed during piloting.
+const categories = [
+ {name:"Interest",description:"What subjects, activities and fields naturally attract you?",questions:[
+  {q:"If you could choose a school project, which would you most like to work on?",o:[
+   ["Build a small business or organise a business activity.",{INT01:3,INT02:1}],
+   ["Create a design, artwork, video or creative presentation.",{INT06:3}],
+   ["Conduct a science experiment or research project.",{INT04:3,INT03:1}],
+   ["Organise a social awareness or community initiative.",{INT07:3,INT05:1}]]},
+  {q:"Which topic would you voluntarily spend time learning about?",o:[
+   ["How businesses make money and manage finances.",{INT01:1,INT02:3}],
+   ["How computers, software and technology work.",{INT03:3}],
+   ["How the human body and mind function.",{INT05:3,INT04:1}],
+   ["How laws, governments and societies work.",{INT07:3}]]},
+  {q:"Which kind of content would you most enjoy following for a month?",o:[
+   ["Startups, business ideas and entrepreneurs.",{INT01:3}],
+   ["Filmmaking, photography and design.",{INT06:3}],
+   ["Inventions, engineering and technology.",{INT03:3,INT04:1}],
+   ["Psychology, history and human behaviour.",{INT07:2,INT05:1,INT04:1}]]},
+  {q:"Which activity sounds most exciting to you?",o:[
+   ["Analysing financial data and understanding investments.",{INT02:3,INT01:1}],
+   ["Designing a building, product or visual experience.",{INT06:2,INT03:1}],
+   ["Working in a hospital, laboratory or healthcare environment.",{INT05:3,INT04:1}],
+   ["Teaching, mentoring or helping someone learn.",{INT07:3}]]},
+  {q:"If you could explore one professional field for a year, which would you choose?",o:[
+   ["Marketing, advertising and communication.",{INT06:3,INT01:1}],
+   ["Law, public administration or civil services.",{INT07:3}],
+   ["Engineering, robotics or computer science.",{INT03:3}],
+   ["Entrepreneurship, management or business development.",{INT01:3,INT02:1}]]}
+ ]},
+ {name:"Personality",description:"How do you tend to behave, approach challenges and work with others?",questions:[
+  {q:"When given a difficult task, what is your usual approach?",o:[
+   ["Take the initiative and start working on it.",{INT01:2,INT07:1}],
+   ["Understand the problem and plan my approach.",{INT02:2,INT03:1}],
+   ["Look for an unconventional or creative solution.",{INT06:2,INT03:1}],
+   ["Discuss it with others and seek their perspectives.",{INT07:2,INT01:1}]]},
+  {q:"When something you worked hard on does not go as planned, what do you usually do?",o:[
+   ["Try again with a different approach.",{INT01:1,INT03:1,INT06:1}],
+   ["Analyse what went wrong before trying again.",{INT02:2,INT04:1}],
+   ["Feel disappointed but eventually move on.",{INT05:1,INT07:1}],
+   ["Seek guidance or support from someone.",{INT07:2,INT05:1}]]},
+  {q:"Which statement describes you best?",o:[
+   ["I enjoy taking charge and making decisions.",{INT01:2,INT07:1}],
+   ["I prefer working independently and figuring things out.",{INT03:1,INT04:2}],
+   ["I enjoy coming up with new ideas and experimenting.",{INT06:2,INT03:1}],
+   ["I enjoy working with people and exchanging ideas.",{INT07:2,INT01:1}]]},
+  {q:"Your school announces a completely new activity. What would you do?",o:[
+   ["Sign up immediately and explore it.",{INT01:1,INT06:1,INT03:1}],
+   ["Find out more about it before deciding.",{INT04:2,INT02:1}],
+   ["Wait until I understand whether I am good at it.",{INT02:1,INT04:1}],
+   ["Ask my friends if they want to participate with me.",{INT07:2,INT06:1}]]},
+  {q:"How do you usually manage schoolwork and other responsibilities?",o:[
+   ["Plan everything in advance and follow my schedule.",{INT02:2,INT03:1}],
+   ["Make a rough plan but adjust it when needed.",{INT01:1,INT03:1,INT06:1}],
+   ["Work best when a deadline is approaching.",{INT01:1,INT06:1}],
+   ["Complete tasks as they come rather than planning everything.",{INT06:1,INT07:1}]]}
+ ]},
+ {name:"Aptitude",description:"Try each problem independently. These questions have objectively scored answers.",questions:[
+  {q:"A shopkeeper buys a product for ₹400 and sells it for ₹500. What is the profit percentage?",o:[
+   ["20%",{}],["25%",{INT02:2,INT01:1}],["30%",{}],["15%",{}]],correct:1},
+  {q:"Find the missing number: 3, 6, 12, 24, 48, ?",o:[
+   ["72%",{}],["84",{}],["96",{INT03:2,INT04:1}],["108",{}]],correct:2},
+  {q:"Choose the word closest in meaning to “innovative”.",o:[
+   ["Traditional",{}],["Creative",{INT06:2,INT01:1}],["Ordinary",{}],["Repetitive",{}]],correct:1},
+  {q:"Which shape comes next? ○ △ ○ △ ○ ?",o:[
+   ["○",{}],["△",{INT03:1,INT04:1,INT06:1}],["□",{}],["☆",{}]],correct:1},
+  {q:"A school has 200 students. 40% choose Science, 35% choose Commerce and the rest choose Arts. How many choose Arts?",o:[
+   ["40",{}],["50",{INT02:1,INT04:1}],["60",{}],["70",{}]],correct:1}
+ ]},
+ {name:"Emotional Intelligence",description:"Consider how you typically respond. Choose the option closest to your usual behaviour.",questions:[
+  {q:"You have an important examination tomorrow and feel anxious because you have not finished preparing. What would you do?",o:[
+   ["Panic and keep thinking about how unprepared I am.",{INT05:1}],
+   ["Take a short break, organise the remaining topics and start preparing.",{INT02:1,INT03:1}],
+   ["Avoid studying because I feel overwhelmed.",{}],
+   ["Talk to someone who can help me feel more confident.",{INT07:2,INT05:1}]]},
+  {q:"Your friend is upset because they performed poorly in an examination. How would you respond?",o:[
+   ["Tell them they should have studied harder.",{}],
+   ["Listen to them and understand how they feel.",{INT07:2,INT05:1}],
+   ["Tell them not to worry because examinations are not important.",{INT07:1}],
+   ["Help them understand what they can improve next time.",{INT07:2,INT01:1}]]},
+  {q:"You and a classmate strongly disagree during a group project. What would you do?",o:[
+   ["Insist that my idea is better.",{INT01:1}],
+   ["Avoid the discussion to prevent an argument.",{}],
+   ["Listen to their reasoning and discuss both ideas.",{INT07:2,INT01:1}],
+   ["Ask another team member to make the decision.",{INT07:1}]]},
+  {q:"Someone criticises you in front of your classmates. How do you react?",o:[
+   ["Immediately respond angrily.",{}],
+   ["Feel embarrassed but try to understand the criticism.",{INT05:1,INT07:1}],
+   ["Ignore the person completely.",{}],
+   ["Calmly explain my perspective and discuss the issue.",{INT01:1,INT07:1}]]},
+  {q:"You have worked towards a goal for several months but are not seeing the results you expected. What would you do?",o:[
+   ["Stop working towards it because it is not working.",{}],
+   ["Continue with exactly the same approach.",{INT01:1}],
+   ["Review my progress and change my approach if necessary.",{INT02:1,INT03:1,INT04:1}],
+   ["Ask someone experienced for guidance and encouragement.",{INT07:2,INT01:1}]]}
+ ]},
+ {name:"Orientation Style",description:"Choose the task or environment that best matches how you prefer to work.",questions:[
+  {q:"You are asked to organise your school's annual day. Which responsibility would you prefer?",o:[
+   ["Create the schedule, manage tasks and coordinate arrangements.",{INT01:1,INT02:1}],
+   ["Research activities and gather information.",{INT04:1,INT02:1}],
+   ["Develop the theme, decorations and creative concepts.",{INT06:2}],
+   ["Host the event and coordinate with participants.",{INT07:2,INT06:1}]]},
+  {q:"You are given a complicated problem to solve. What would you enjoy doing most?",o:[
+   ["Break it into smaller tasks and create a systematic plan.",{INT02:1,INT03:1}],
+   ["Research the problem and study available information.",{INT04:2,INT02:1}],
+   ["Think of different possibilities and unconventional solutions.",{INT06:2,INT03:1}],
+   ["Discuss it with people and understand their perspectives.",{INT07:2,INT01:1}]]},
+  {q:"Which type of environment would you feel most comfortable working in?",o:[
+   ["A structured environment with clear responsibilities and processes.",{INT02:1,INT03:1}],
+   ["An environment where I can investigate, analyse and learn.",{INT04:2,INT03:1}],
+   ["An environment where I have freedom to experiment and create.",{INT06:2,INT01:1}],
+   ["An environment where I interact and collaborate with people.",{INT07:2,INT01:1}]]},
+  {q:"Your school gives you an opportunity to participate in a competition. Which would you choose?",o:[
+   ["Planning and managing the competition.",{INT01:2,INT02:1}],
+   ["Participating in a quiz or research-based competition.",{INT04:2,INT02:1}],
+   ["Participating in an art, design or innovation competition.",{INT06:2,INT03:1}],
+   ["Participating in a debate, public speaking or group activity.",{INT07:2,INT06:1}]]},
+  {q:"What gives you the greatest satisfaction after completing a project?",o:[
+   ["Knowing everything was completed properly and on time.",{INT02:1,INT03:1}],
+   ["Knowing I discovered or understood something new.",{INT04:2,INT03:1}],
+   ["Seeing an original idea turn into something real.",{INT06:2,INT01:1}],
+   ["Knowing I helped people or achieved something together.",{INT07:2,INT05:1}]]}
+ ]}
+];
+let page=0;
+const answers={};
+const $=id=>document.getElementById(id);
+$("assessmentDate").value=new Date().toISOString().slice(0,10);
+function renderPage(){
+ const cat=categories[page];
+ $("categoryCounter").textContent=`Category ${page+1} of ${categories.length} · ${cat.name}`;
+ $("progressPercent").textContent=`${Math.round(page/categories.length*100)}% complete`;
+ $("progressBar").style.width=`${page/categories.length*100}%`;
+ $("steps").innerHTML=categories.map((c,i)=>`<div class="step ${i<=page?'done':''}" title="${c.name}"></div>`).join("");
+ $("categoryContent").innerHTML=`<h2>${cat.name}</h2><p>${cat.description}</p>`+cat.questions.map((q,qi)=>{
+  const key=`${page}-${qi}`,selected=answers[key];
+  return `<div class="question"><div class="q-title">${qi+1}. ${q.q}</div><div class="options">${q.o.map((opt,oi)=>`<label class="option"><input type="radio" name="q${qi}" value="${oi}" ${selected===oi?'checked':''}><span>${String.fromCharCode(65+oi)}. ${opt[0]}</span></label>`).join("")}</div></div>`;
+ }).join("");
+ $("prevBtn").disabled=page===0;
+ $("nextBtn").textContent=page===categories.length-1?"Generate my report →":"Next category →";
+ $("errorMsg").style.display="none";
+}
+function savePage(){
+ const cat=categories[page];
+ for(let i=0;i<cat.questions.length;i++){
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!chosen){$("errorMsg").style.display="block";return false;}
+  answers[`${page}-${i}`]=Number(chosen.value);
+ }
+ return true;
+}
+$("startBtn").addEventListener("click",()=>{
+ if(!$("studentName").value.trim()||!$("studentClass").value){alert("Please enter the student's name and class.");return;}
+ $("welcome").classList.add("hidden");$("test").classList.remove("hidden");page=0;renderPage();
+});
+$("prevBtn").addEventListener("click",()=>{if(page>0){savePage();page--;renderPage();}});
+$("nextBtn").addEventListener("click",()=>{
+ if(!savePage())return;
+ if(page<categories.length-1){page++;renderPage();}else{makeReport();}
+});
+function makeReport(){
+ const raw=Object.fromEntries(streams.map(s=>[s.id,0]));
+ const max=Object.fromEntries(streams.map(s=>[s.id,0]));
+ const dims=[];
+ categories.forEach((cat,ci)=>{
+  let answered=0,correct=0;
+  cat.questions.forEach((q,qi)=>{
+   const choice=answers[`${ci}-${qi}`],opt=q.o[choice];
+   answered++;
+   if(ci===2){
+    if(choice===q.correct){correct++;Object.entries(opt[1]).forEach(([id,v])=>raw[id]+=v);}
+   }else{
+    Object.entries(opt[1]).forEach(([id,v])=>raw[id]+=v);
+   }
+   streams.forEach(s=>{
+    const best=Math.max(...q.o.map(o=>o[1][s.id]||0));
+    max[s.id]+=best;
+   });
+  });
+  dims.push({name:cat.name,score:ci===2?`${correct}/5 correct`:`${answered}/5 answered`,pct:ci===2?correct*20:Math.round(answered*20)});
+ });
+ const ranked=streams.map(s=>({ ...s,score:max[s.id]?Math.round(raw[s.id]/max[s.id]*100):0,raw:raw[s.id]})).sort((a,b)=>b.score-a.score);
+ $("studentMeta").textContent=`${$("studentName").value} · ${$("studentClass").value} · ${$("school").value||"School not provided"} · ${$("assessmentDate").value}`;
+ $("primaryStream").textContent=ranked[0].name;$("primaryCode").textContent=ranked[0].id;
+ $("secondaryStream").textContent=ranked[1].name;$("secondaryCode").textContent=ranked[1].id;
+ $("streamResults").innerHTML=ranked.map((s,i)=>`<div class="result-row"><div class="result-top"><span><span class="rank">#${i+1} · ${s.id}</span><br>${s.name}</span><strong>${s.score}%</strong></div><div class="track"><div class="fill" style="width:${s.score}%"></div></div><div class="rank">${s.examples}</div></div>`).join("");
+ $("dimensionResults").innerHTML=dims.map(d=>`<div class="result-row"><div class="result-top"><span>${d.name}</span><strong>${d.score}</strong></div><div class="track"><div class="fill" style="width:${d.pct}%"></div></div></div>`).join("");
+ $("test").classList.add("hidden");$("report").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("printBtn").addEventListener("click",()=>window.print());
+$("restartBtn").addEventListener("click",()=>{Object.keys(answers).forEach(k=>delete answers[k]);page=0;$("report").classList.add("hidden");$("welcome").classList.remove("hidden");$("studentName").value="";$("school").value="";$("studentClass").value="";window.scrollTo({top:0,behavior:"smooth"});});
+</script>
+</body>
+</html>
