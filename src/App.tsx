@@ -867,27 +867,27 @@ function App() {
           </div>
 
           {/* Navigation Footer */}
-          <footer className="mt-8 flex items-center justify-between gap-4">
+          <footer className="mt-8 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={handlePrevious}
-              className="px-6 py-3 rounded-xl font-semibold border border-[#cbd9d6] text-[#203033] bg-white hover:bg-[#edf2f1] transition-colors cursor-pointer"
+              className="px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base whitespace-nowrap rounded-xl font-semibold border border-[#cbd9d6] text-[#203033] bg-white hover:bg-[#edf2f1] transition-colors cursor-pointer"
             >
-              ← {currentCategoryIndex === 0 ? 'Student details' : 'Previous'}
+              ← {currentCategoryIndex === 0 ? 'Details' : 'Previous'}
             </button>
 
             <button
               type="button"
               onClick={handleNext}
               disabled={!isCategoryComplete}
-              className={`ml-auto px-7 py-3 rounded-xl font-bold text-white transition-all ${
+              className={`ml-auto px-4 py-2.5 sm:px-7 sm:py-3 text-sm sm:text-base whitespace-nowrap rounded-xl font-bold text-white transition-all ${
                 isCategoryComplete
                   ? 'bg-[#167d78] hover:bg-[#105c59] shadow-md hover:shadow-lg cursor-pointer'
                   : 'bg-slate-300 cursor-not-allowed'
               }`}
             >
               {currentCategoryIndex === CATEGORIES.length - 1
-                ? 'Generate my report →'
+                ? 'Generate report →'
                 : 'Next category →'}
             </button>
           </footer>
