@@ -89,8 +89,8 @@ export const CAREER_CARD_MAP: Record<StreamId, CareerCardMapping> = {
     image: '/careers/Medical Science.webp',
   },
   INT06: {
-    title: 'The Entrepreneur',
-    image: '/careers/Entrepreneur.webp',
+    title: 'The Creator',
+    image: '/careers/Creator.webp',
   },
   INT07: {
     title: 'The Advocator & Educator',
